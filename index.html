@@ -1,0 +1,3089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JANNÉRA — Elegance, Made Yours.</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ==========================================
+           1. CSS VARIABLES & RESET
+           ========================================== */
+        :root {
+            --bg-base: #0B0A08;
+            --bg-card: #14120F;
+            --bg-card-hover: #1D1A15;
+            --bg-glass: rgba(20, 18, 15, 0.75);
+            --border-gold-subtle: rgba(212, 175, 55, 0.2);
+            --border-gold-strong: rgba(212, 175, 55, 0.6);
+            --text-primary: #F9F6F0;
+            --text-secondary: #C8C2B7;
+            --text-muted: #8A8477;
+            --accent-gold: #D4AF37;
+            --accent-champagne: #F3E5AB;
+            --accent-rose-gold: #E8C3B9;
+            --font-serif: 'Cormorant Garamond', Georgia, serif;
+            --font-sans: 'Montserrat', -apple-system, sans-serif;
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            --shadow-gold: 0 10px 30px -10px rgba(212, 175, 55, 0.15);
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            font-weight: 300;
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-base);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-gold-subtle);
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-gold);
+        }
+
+        /* Typography Helper Classes */
+        h1, h2, h3, h4, .serif {
+            font-family: var(--font-serif);
+            font-weight: 400;
+            letter-spacing: 0.02em;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        button {
+            font-family: var(--font-sans);
+            cursor: pointer;
+            border: none;
+            background: none;
+            outline: none;
+            transition: var(--transition-smooth);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Animated Background Canvas */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Global Toast Notifications */
+        #toast-container {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            pointer-events: none;
+        }
+
+        .toast {
+            background: rgba(20, 18, 15, 0.9);
+            border: 1px solid var(--border-gold-strong);
+            color: var(--text-primary);
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius-sm);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.9rem;
+            letter-spacing: 0.05em;
+            transform: translateX(120%);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: auto;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast i {
+            color: var(--accent-gold);
+        }
+
+        /* Gold Shimmer Button Style */
+        .btn-gold {
+            background: linear-gradient(135deg, #D4AF37 0%, #AA7C11 100%);
+            color: #000;
+            padding: 0.9rem 2.2rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            border-radius: var(--radius-sm);
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
+        }
+
+        .btn-gold::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: 0.5s;
+        }
+
+        .btn-gold:hover::before {
+            left: 100%;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-outline-gold {
+            background: transparent;
+            border: 1px solid var(--border-gold-strong);
+            color: var(--accent-gold);
+            padding: 0.85rem 2rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            border-radius: var(--radius-sm);
+            transition: var(--transition-smooth);
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-outline-gold:hover {
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--accent-champagne);
+            border-color: var(--accent-gold);
+            transform: translateY(-2px);
+        }
+
+        /* ==========================================
+           2. HEADER & NAVIGATION
+           ========================================== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition-smooth);
+            padding: 1.5rem 0;
+        }
+
+        header.scrolled {
+            background: var(--bg-glass);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border-gold-subtle);
+            padding: 1rem 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-logo {
+            font-family: var(--font-serif);
+            font-size: 2.2rem;
+            letter-spacing: 0.25em;
+            color: var(--text-primary);
+            text-transform: uppercase;
+            font-weight: 400;
+            position: relative;
+        }
+
+        .brand-logo span {
+            color: var(--accent-gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.8rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            position: relative;
+            padding-bottom: 4px;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 1px;
+            background: var(--accent-gold);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent-gold);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-icons {
+            display: flex;
+            align-items: center;
+            gap: 1.8rem;
+        }
+
+        .nav-icon-btn {
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            position: relative;
+        }
+
+        .nav-icon-btn:hover {
+            color: var(--accent-gold);
+        }
+
+        .badge {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background: var(--accent-gold);
+            color: #000;
+            font-size: 0.65rem;
+            font-weight: 600;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 1.4rem;
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+
+        /* Mobile Drawer Nav */
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 380px;
+            height: 100vh;
+            background: var(--bg-card);
+            z-index: 1001;
+            padding: 3rem 2rem;
+            transition: var(--transition-smooth);
+            border-left: 1px solid var(--border-gold-subtle);
+            backdrop-filter: blur(20px);
+        }
+
+        .mobile-nav.open {
+            right: 0;
+        }
+
+        .mobile-nav-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+        }
+
+        .mobile-nav-links {
+            list-style: none;
+            margin-top: 3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .mobile-nav-links a {
+            font-size: 1.1rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            display: block;
+        }
+
+        /* ==========================================
+           3. SECTIONS & ROUTING SYSTEM
+           ========================================== */
+        .page-section {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            min-height: 80vh;
+            padding-top: 100px;
+        }
+
+        .page-section.active {
+            display: block;
+            opacity: 1;
+        }
+
+        /* Loading Screen Overlay */
+        #loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: var(--bg-base);
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        #loader.fade-out {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-logo {
+            font-family: var(--font-serif);
+            font-size: 3rem;
+            letter-spacing: 0.4em;
+            color: var(--accent-gold);
+            margin-bottom: 0.5rem;
+            animation: pulseShimmer 2s infinite ease-in-out;
+        }
+
+        .loader-tagline {
+            font-size: 0.75rem;
+            letter-spacing: 0.3em;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        @keyframes pulseShimmer {
+            0%, 100% { opacity: 0.4; filter: blur(1px); }
+            50% { opacity: 1; filter: blur(0px); }
+        }
+
+        /* ==========================================
+           4. HOME PAGE & HERO
+           ========================================== */
+        #home-page {
+            padding-top: 0;
+        }
+
+        .hero-section {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .hero-bg-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.4) contrast(1.1);
+            transform: scale(1.05);
+            animation: heroZoom 25s infinite alternate ease-in-out;
+        }
+
+        @keyframes heroZoom {
+            0% { transform: scale(1.02); }
+            100% { transform: scale(1.12); }
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, transparent 0%, rgba(11, 10, 8, 0.85) 90%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            padding: 0 1.5rem;
+        }
+
+        .hero-subtitle {
+            font-size: 0.85rem;
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .hero-title {
+            font-size: clamp(2.8rem, 6vw, 5.2rem);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+            text-shadow: 0 10px 30px rgba(0,0,0,0.8);
+        }
+
+        .hero-description {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 300;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            z-index: 2;
+        }
+
+        .scroll-indicator i {
+            animation: bounce 2s infinite;
+            color: var(--accent-gold);
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(6px); }
+            60% { transform: translateY(3px); }
+        }
+
+        /* Featured Collections Carousel / Grid */
+        .section-title-wrap {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-subtitle {
+            font-size: 0.75rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            color: var(--text-primary);
+        }
+
+        .collections-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 6rem;
+        }
+
+        .collection-card {
+            position: relative;
+            height: 480px;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            border: 1px solid var(--border-gold-subtle);
+            cursor: pointer;
+        }
+
+        .collection-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            filter: brightness(0.7);
+        }
+
+        .collection-card:hover .collection-img {
+            transform: scale(1.08);
+            filter: brightness(0.5);
+        }
+
+        .collection-overlay {
+            position: absolute;
+            inset: 0;
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            background: linear-gradient(to top, rgba(11,10,8,0.95) 0%, transparent 60%);
+        }
+
+        .collection-title {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .collection-desc {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Brand Pillars Banner */
+        .pillars-banner {
+            background: var(--bg-card);
+            border-y: 1px solid var(--border-gold-subtle);
+            padding: 5rem 0;
+            margin: 6rem 0;
+        }
+
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            text-align: center;
+        }
+
+        .pillar-item i {
+            font-size: 2rem;
+            color: var(--accent-gold);
+            margin-bottom: 1.2rem;
+        }
+
+        .pillar-title {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .pillar-text {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* ==========================================
+           5. PRODUCT CATALOG & SHOP
+           ========================================== */
+        .shop-layout {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        /* Filters Sidebar */
+        .filters-sidebar {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-gold-subtle);
+            height: fit-content;
+        }
+
+        .filter-group {
+            margin-bottom: 2rem;
+        }
+
+        .filter-title {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: var(--accent-gold);
+            border-bottom: 1px solid var(--border-gold-subtle);
+            padding-bottom: 0.5rem;
+        }
+
+        .filter-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .filter-item {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: var(--transition-smooth);
+        }
+
+        .filter-item:hover, .filter-item.active {
+            color: var(--accent-gold);
+        }
+
+        .filter-item input[type="checkbox"] {
+            accent-color: var(--accent-gold);
+            cursor: pointer;
+        }
+
+        .price-range-inputs {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            margin-top: 1rem;
+        }
+
+        .price-input {
+            width: 100%;
+            background: var(--bg-base);
+            border: 1px solid var(--border-gold-subtle);
+            color: var(--text-primary);
+            padding: 0.5rem;
+            font-size: 0.8rem;
+            border-radius: var(--radius-sm);
+        }
+
+        /* Shop Top Control Bar */
+        .shop-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            background: var(--bg-card);
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-gold-subtle);
+        }
+
+        .search-box {
+            position: relative;
+            width: 300px;
+        }
+
+        .search-box input {
+            width: 100%;
+            background: var(--bg-base);
+            border: 1px solid var(--border-gold-subtle);
+            padding: 0.6rem 1rem 0.6rem 2.5rem;
+            color: var(--text-primary);
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 0.9rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .sort-select {
+            background: var(--bg-base);
+            border: 1px solid var(--border-gold-subtle);
+            color: var(--text-primary);
+            padding: 0.6rem 1rem;
+            font-size: 0.85rem;
+            border-radius: var(--radius-sm);
+            outline: none;
+            cursor: pointer;
+        }
+
+        /* Products Grid & Cards */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold-subtle);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            transition: var(--transition-smooth);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent-gold);
+            box-shadow: var(--shadow-gold);
+        }
+
+        .product-img-wrap {
+            position: relative;
+            width: 100%;
+            padding-top: 100%; /* 1:1 Aspect Ratio */
+            overflow: hidden;
+            background: #110F0D;
+        }
+
+        .product-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.08);
+        }
+
+        .product-actions-hover {
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            width: 100%;
+            padding: 0.8rem;
+            background: rgba(11, 10, 8, 0.85);
+            backdrop-filter: blur(8px);
+            display: flex;
+            justify-content: center;
+            gap: 0.8rem;
+            transition: bottom 0.4s ease;
+        }
+
+        .product-card:hover .product-actions-hover {
+            bottom: 0;
+        }
+
+        .btn-wishlist-card {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(11, 10, 8, 0.6);
+            backdrop-filter: blur(5px);
+            border: 1px solid var(--border-gold-subtle);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-wishlist-card.active, .btn-wishlist-card:hover {
+            color: #E74C3C;
+            border-color: #E74C3C;
+            background: rgba(231, 76, 60, 0.1);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: var(--accent-gold);
+            color: #000;
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 0.3rem 0.6rem;
+            border-radius: 2px;
+            z-index: 2;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-category {
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            margin-bottom: 0.4rem;
+        }
+
+        .product-title {
+            font-size: 1.3rem;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .product-title:hover {
+            color: var(--accent-gold);
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.75rem;
+            color: var(--accent-gold);
+            margin-bottom: 0.8rem;
+        }
+
+        .product-rating span {
+            color: var(--text-muted);
+        }
+
+        .product-price-row {
+            margin-top: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .product-price {
+            font-family: var(--font-serif);
+            font-size: 1.4rem;
+            color: var(--accent-champagne);
+            font-weight: 500;
+        }
+
+        /* ==========================================
+           6. PRODUCT DETAILS PAGE
+           ========================================== */
+        .product-detail-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 6rem;
+        }
+
+        .gallery-wrap {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .gallery-thumbs {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            width: 90px;
+        }
+
+        .thumb-img {
+            width: 100%;
+            height: 90px;
+            object-fit: cover;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-gold-subtle);
+            cursor: pointer;
+            opacity: 0.6;
+            transition: var(--transition-smooth);
+        }
+
+        .thumb-img.active, .thumb-img:hover {
+            opacity: 1;
+            border-color: var(--accent-gold);
+        }
+
+        .gallery-main {
+            flex-grow: 1;
+            background: var(--bg-card);
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-gold-subtle);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .main-detail-img {
+            width: 100%;
+            height: 550px;
+            object-fit: cover;
+        }
+
+        .detail-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .detail-title {
+            font-size: 2.8rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .detail-price {
+            font-family: var(--font-serif);
+            font-size: 2.2rem;
+            color: var(--accent-gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-desc {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        .detail-meta-list {
+            margin-bottom: 2rem;
+            border-y: 1px solid var(--border-gold-subtle);
+            padding: 1.5rem 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            font-size: 0.85rem;
+        }
+
+        .detail-meta-item {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .detail-meta-label {
+            color: var(--accent-gold);
+            width: 120px;
+            letter-spacing: 0.05em;
+        }
+
+        .qty-picker {
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--border-gold-subtle);
+            width: fit-content;
+            border-radius: var(--radius-sm);
+            margin-bottom: 2rem;
+        }
+
+        .qty-btn {
+            width: 40px;
+            height: 40px;
+            color: var(--text-primary);
+            font-size: 1.1rem;
+        }
+
+        .qty-input {
+            width: 50px;
+            text-align: center;
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+        }
+
+        .detail-cta-group {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        /* Reviews Section */
+        .reviews-section {
+            border-top: 1px solid var(--border-gold-subtle);
+            padding-top: 4rem;
+            margin-top: 4rem;
+        }
+
+        .reviews-summary {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 3rem;
+            background: var(--bg-card);
+            padding: 2.5rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-gold-subtle);
+            margin-bottom: 3rem;
+        }
+
+        .overall-score {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-right: 1px solid var(--border-gold-subtle);
+            padding-right: 2rem;
+        }
+
+        .score-number {
+            font-family: var(--font-serif);
+            font-size: 4.5rem;
+            color: var(--accent-gold);
+            line-height: 1;
+        }
+
+        .rating-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            justify-content: center;
+        }
+
+        .rating-bar-row {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.8rem;
+        }
+
+        .bar-bg {
+            flex-grow: 1;
+            height: 6px;
+            background: var(--bg-base);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: var(--accent-gold);
+        }
+
+        .reviews-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .review-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold-subtle);
+            padding: 1.8rem;
+            border-radius: var(--radius-sm);
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.8rem;
+        }
+
+        .reviewer-name {
+            font-weight: 500;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .verified-badge {
+            color: var(--accent-gold);
+            font-size: 0.75rem;
+        }
+
+        .review-date {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .review-text {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* ==========================================
+           7. MODALS & DRAWERS (CART, AUTH)
+           ========================================== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(11, 10, 8, 0.85);
+            backdrop-filter: blur(12px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition-smooth);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .luxury-modal {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold-strong);
+            border-radius: var(--radius-sm);
+            width: 90%;
+            max-width: 480px;
+            padding: 3rem 2.5rem;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+            position: relative;
+            transform: scale(0.92);
+            transition: var(--transition-smooth);
+            text-align: center;
+        }
+
+        .modal-overlay.active .luxury-modal {
+            transform: scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.2rem;
+            right: 1.5rem;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+        }
+
+        .modal-close:hover {
+            color: var(--accent-gold);
+        }
+
+        .modal-icon {
+            font-size: 2.5rem;
+            color: var(--accent-gold);
+            margin-bottom: 1.2rem;
+        }
+
+        .modal-title {
+            font-size: 2.2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .modal-subtitle {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        /* Auth Form Tabs */
+        .auth-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border-gold-subtle);
+            margin-bottom: 2rem;
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 0.8rem;
+            font-size: 0.8rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            border-bottom: 2px solid transparent;
+        }
+
+        .auth-tab.active {
+            color: var(--accent-gold);
+            border-color: var(--accent-gold);
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+            text-align: left;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            margin-bottom: 0.4rem;
+        }
+
+        .form-input {
+            width: 100%;
+            background: var(--bg-base);
+            border: 1px solid var(--border-gold-subtle);
+            padding: 0.8rem 1rem;
+            color: var(--text-primary);
+            border-radius: var(--radius-sm);
+            outline: none;
+            font-size: 0.9rem;
+        }
+
+        .form-input:focus {
+            border-color: var(--accent-gold);
+        }
+
+        /* Cart & Wishlist Side Drawer */
+        .drawer-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(11, 10, 8, 0.7);
+            backdrop-filter: blur(8px);
+            z-index: 1500;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition-smooth);
+        }
+
+        .drawer-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .side-drawer {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            max-width: 440px;
+            height: 100vh;
+            background: var(--bg-card);
+            border-left: 1px solid var(--border-gold-subtle);
+            z-index: 1600;
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+            padding: 2rem;
+        }
+
+        .side-drawer.open {
+            right: 0;
+        }
+
+        .drawer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-gold-subtle);
+            padding-bottom: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .drawer-title {
+            font-size: 1.8rem;
+        }
+
+        .drawer-items {
+            flex-grow: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            padding-right: 0.5rem;
+        }
+
+        .drawer-item {
+            display: flex;
+            gap: 1rem;
+            background: var(--bg-base);
+            padding: 1rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-gold-subtle);
+            position: relative;
+        }
+
+        .drawer-item-img {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: var(--radius-sm);
+        }
+
+        .drawer-item-details {
+            flex-grow: 1;
+        }
+
+        .drawer-item-title {
+            font-size: 1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .drawer-item-price {
+            font-family: var(--font-serif);
+            color: var(--accent-gold);
+            font-size: 1.1rem;
+        }
+
+        .drawer-item-remove {
+            position: absolute;
+            top: 0.8rem;
+            right: 0.8rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .drawer-item-remove:hover {
+            color: #E74C3C;
+        }
+
+        .drawer-footer {
+            border-top: 1px solid var(--border-gold-subtle);
+            padding-top: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .subtotal-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-family: var(--font-serif);
+            margin-bottom: 1.5rem;
+        }
+
+        /* ==========================================
+           8. CHECKOUT & ORDERS
+           ========================================== */
+        .checkout-layout {
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 4rem;
+            margin-top: 2rem;
+        }
+
+        .checkout-section-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold-subtle);
+            padding: 2.5rem;
+            border-radius: var(--radius-sm);
+            margin-bottom: 2rem;
+        }
+
+        .checkout-title {
+            font-size: 1.6rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-gold);
+            border-bottom: 1px solid var(--border-gold-subtle);
+            padding-bottom: 0.6rem;
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .payment-option {
+            border: 1px solid var(--border-gold-subtle);
+            padding: 1rem;
+            border-radius: var(--radius-sm);
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .payment-option.active {
+            border-color: var(--accent-gold);
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .payment-option i {
+            font-size: 1.5rem;
+            color: var(--accent-gold);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .payment-option span {
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+        }
+
+        /* Order Confirmation View */
+        .confirmation-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold-strong);
+            padding: 4rem 3rem;
+            border-radius: var(--radius-sm);
+            text-align: center;
+            max-width: 750px;
+            margin: 3rem auto;
+            box-shadow: var(--shadow-gold);
+        }
+
+        .confirm-check {
+            width: 80px;
+            height: 80px;
+            background: rgba(212, 175, 55, 0.15);
+            border: 2px solid var(--accent-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: var(--accent-gold);
+            margin: 0 auto 2rem auto;
+        }
+
+        /* ==========================================
+           9. ABOUT & CONTACT PAGES
+           ========================================== */
+        .story-hero {
+            position: relative;
+            height: 450px;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            margin-bottom: 5rem;
+            border: 1px solid var(--border-gold-subtle);
+        }
+
+        .story-hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.5);
+        }
+
+        .story-hero-text {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-bottom: 6rem;
+        }
+
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-top: 2rem;
+        }
+
+        .contact-info-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold-subtle);
+            padding: 3rem;
+            border-radius: var(--radius-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 1.2rem;
+            align-items: flex-start;
+        }
+
+        .contact-item i {
+            font-size: 1.4rem;
+            color: var(--accent-gold);
+            margin-top: 0.2rem;
+        }
+
+        /* ==========================================
+           10. FOOTER
+           ========================================== */
+        footer {
+            background: #070605;
+            border-top: 1px solid var(--border-gold-subtle);
+            padding: 5rem 0 2rem 0;
+            margin-top: 8rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-brand p {
+            color: var(--text-muted);
+            margin-top: 1.2rem;
+            font-size: 0.85rem;
+            max-width: 320px;
+        }
+
+        .footer-col-title {
+            font-size: 1.1rem;
+            color: var(--accent-gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .footer-links a {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .newsletter-input {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold-subtle);
+            padding: 0.7rem 1rem;
+            color: var(--text-primary);
+            font-size: 0.85rem;
+            border-radius: var(--radius-sm);
+            flex-grow: 1;
+        }
+
+        .copyright-bar {
+            text-align: center;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            padding-top: 2rem;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* ==========================================
+           11. RESPONSIVE BREAKPOINTS
+           ========================================== */
+        @media (max-width: 1024px) {
+            .shop-layout {
+                grid-template-columns: 1fr;
+            }
+            .filters-sidebar {
+                display: none; /* Accessible via mobile filter trigger if needed */
+            }
+            .product-detail-container {
+                grid-template-columns: 1fr;
+            }
+            .checkout-layout {
+                grid-template-columns: 1fr;
+            }
+            .story-grid, .contact-layout {
+                grid-template-columns: 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hamburger {
+                display: block;
+            }
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            .gallery-wrap {
+                flex-direction: column-reverse;
+            }
+            .gallery-thumbs {
+                flex-direction: row;
+                width: 100%;
+                overflow-x: auto;
+            }
+            .thumb-img {
+                width: 70px;
+                height: 70px;
+            }
+            .main-detail-img {
+                height: 380px;
+            }
+            .reviews-summary {
+                grid-template-columns: 1fr;
+            }
+            .overall-score {
+                border-right: none;
+                border-bottom: 1px solid var(--border-gold-subtle);
+                padding-right: 0;
+                padding-bottom: 2rem;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. CINEMATIC floating background canvas -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- 2. GLOBAL LOADER -->
+    <div id="loader">
+        <div class="loader-logo">JANNÉRA</div>
+        <div class="loader-tagline">Elegance, Made Yours.</div>
+    </div>
+
+    <!-- 3. TOAST CONTAINER -->
+    <div id="toast-container"></div>
+
+    <!-- 4. NAVIGATION BAR -->
+    <header id="main-header">
+        <div class="container nav-container">
+            <a href="#" onclick="switchPage('home'); return false;" class="brand-logo">
+                JANNÉRA<span>.</span>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="#" class="nav-link active" onclick="switchPage('home'); return false;">Home</a></li>
+                <li><a href="#" class="nav-link" onclick="switchPage('shop'); return false;">Shop</a></li>
+                <li><a href="#" class="nav-link" onclick="switchPage('collections'); return false;">Collections</a></li>
+                <li><a href="#" class="nav-link" onclick="switchPage('about'); return false;">About</a></li>
+                <li><a href="#" class="nav-link" onclick="switchPage('contact'); return false;">Contact</a></li>
+            </ul>
+
+            <div class="nav-icons">
+                <button class="nav-icon-btn" onclick="switchPage('shop')" title="Search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+                <button class="nav-icon-btn" onclick="toggleDrawer('wishlist-drawer')" title="Wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                    <span class="badge" id="wishlist-count">0</span>
+                </button>
+                <button class="nav-icon-btn" onclick="toggleDrawer('cart-drawer')" title="Cart">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="badge" id="cart-count">0</span>
+                </button>
+                <button class="nav-icon-btn" onclick="handleAccountClick()" title="Account">
+                    <i class="fa-regular fa-user"></i>
+                </button>
+                <div class="hamburger" onclick="toggleMobileNav()">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MOBILE NAV DRAWER -->
+    <div class="mobile-nav" id="mobile-nav">
+        <div class="mobile-nav-close" onclick="toggleMobileNav()">
+            <i class="fa-solid fa-xmark"></i>
+        </div>
+        <div class="brand-logo" style="font-size: 1.8rem; margin-top: 1rem;">JANNÉRA</div>
+        <ul class="mobile-nav-links">
+            <li><a href="#" onclick="switchPage('home'); toggleMobileNav(); return false;">Home</a></li>
+            <li><a href="#" onclick="switchPage('shop'); toggleMobileNav(); return false;">Shop</a></li>
+            <li><a href="#" onclick="switchPage('collections'); toggleMobileNav(); return false;">Collections</a></li>
+            <li><a href="#" onclick="switchPage('about'); toggleMobileNav(); return false;">About</a></li>
+            <li><a href="#" onclick="switchPage('contact'); toggleMobileNav(); return false;">Contact</a></li>
+            <li><a href="#" onclick="handleAccountClick(); toggleMobileNav(); return false;">My Account</a></li>
+        </ul>
+    </div>
+
+    <!-- ==========================================
+       PAGE SECTIONS
+       ========================================== -->
+
+    <!-- PAGE 1: HOME -->
+    <section id="home-page" class="page-section active">
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&q=80&w=2000" alt="Jannera Luxury Jewelry" class="hero-bg-img">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <span class="hero-subtitle">High Jewelry & Fine Craftsmanship</span>
+                <h1 class="hero-title">Timeless Beauty.<br>Made for You.</h1>
+                <p class="hero-description">Discover carefully selected, artisan-crafted jewelry designed to illuminate life’s most extraordinary moments.</p>
+                <div class="hero-btns">
+                    <a href="#" onclick="switchPage('shop'); return false;" class="btn-gold">Shop Collection</a>
+                    <a href="#" onclick="switchPage('about'); return false;" class="btn-outline-gold">Explore JANNÉRA</a>
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <span>Scroll to Explore</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+        </div>
+
+        <!-- Featured Collections -->
+        <div class="container" style="padding-top: 8rem;">
+            <div class="section-title-wrap">
+                <span class="section-subtitle">Curated Elegance</span>
+                <h2 class="section-title">Signature Collections</h2>
+            </div>
+
+            <div class="collections-grid">
+                <div class="collection-card" onclick="filterByCollection('Golden Essentials')">
+                    <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&q=80&w=800" class="collection-img" alt="Golden Essentials">
+                    <div class="collection-overlay">
+                        <h3 class="collection-title">Golden Essentials</h3>
+                        <p class="collection-desc">Warm 18K solid gold pieces crafted for daily luxury.</p>
+                        <span style="color: var(--accent-gold); font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase;">Explore Collection <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                </div>
+
+                <div class="collection-card" onclick="filterByCollection('Pearl Elegance')">
+                    <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&q=80&w=800" class="collection-img" alt="Pearl Elegance">
+                    <div class="collection-overlay">
+                        <h3 class="collection-title">Pearl Elegance</h3>
+                        <p class="collection-desc">Luminous freshwater and South Sea pearls with modern silhouettes.</p>
+                        <span style="color: var(--accent-gold); font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase;">Explore Collection <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                </div>
+
+                <div class="collection-card" onclick="filterByCollection('Diamond Signature')">
+                    <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&q=80&w=800" class="collection-img" alt="Diamond Signature">
+                    <div class="collection-overlay">
+                        <h3 class="collection-title">Diamond Signature</h3>
+                        <p class="collection-desc">Ethically sourced, brilliant-cut diamonds setting new standards.</p>
+                        <span style="color: var(--accent-gold); font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase;">Explore Collection <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pillars Banner -->
+        <div class="pillars-banner">
+            <div class="container">
+                <div class="pillars-grid">
+                    <div class="pillar-item">
+                        <i class="fa-solid fa-gem"></i>
+                        <h4 class="pillar-title">Ethical Sourcing</h4>
+                        <p class="pillar-text">100% conflict-free diamonds and responsibly harvested precious metals.</p>
+                    </div>
+                    <div class="pillar-item">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <h4 class="pillar-title">Artisan Craft</h4>
+                        <p class="pillar-text">Master jewelers dedicating up to 40 hours of hand refinement per creation.</p>
+                    </div>
+                    <div class="pillar-item">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <h4 class="pillar-title">Lifetime Care</h4>
+                        <p class="pillar-text">Complimentary lifetime cleaning, inspection, and sizing adjustments.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trending Highlights Grid -->
+        <div class="container" style="padding-bottom: 6rem;">
+            <div class="section-title-wrap">
+                <span class="section-subtitle">Selected By Connoisseurs</span>
+                <h2 class="section-title">Most Loved Pieces</h2>
+            </div>
+            <div class="products-grid" id="home-featured-grid">
+                <!-- Dynamically populated via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 2: SHOP CATALOG -->
+    <section id="shop-page" class="page-section">
+        <div class="container">
+            <div class="section-title-wrap" style="margin-bottom: 2rem;">
+                <span class="section-subtitle">The Complete Collection</span>
+                <h2 class="section-title">Explore Fine Jewelry</h2>
+            </div>
+
+            <div class="shop-controls">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="search-input" placeholder="Search rings, pearls, gold..." oninput="renderShop()">
+                </div>
+                <div style="display: flex; gap: 1rem; align-items: center;">
+                    <span style="font-size: 0.8rem; color: var(--text-muted);" id="results-count">Showing all products</span>
+                    <select class="sort-select" id="sort-select" onchange="renderShop()">
+                        <option value="featured">Featured</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="rating">Highest Rated</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="shop-layout">
+                <!-- Sidebar Filters -->
+                <aside class="filters-sidebar">
+                    <div class="filter-group">
+                        <h4 class="filter-title">Category</h4>
+                        <ul class="filter-list">
+                            <li class="filter-item active" onclick="setCategoryFilter('all', this)">All Categories</li>
+                            <li class="filter-item" onclick="setCategoryFilter('Rings', this)">Rings</li>
+                            <li class="filter-item" onclick="setCategoryFilter('Necklaces', this)">Necklaces</li>
+                            <li class="filter-item" onclick="setCategoryFilter('Earrings', this)">Earrings</li>
+                            <li class="filter-item" onclick="setCategoryFilter('Bracelets', this)">Bracelets</li>
+                            <li class="filter-item" onclick="setCategoryFilter('Pearls', this)">Pearls</li>
+                            <li class="filter-item" onclick="setCategoryFilter('Jewelry Sets', this)">Jewelry Sets</li>
+                        </ul>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4 class="filter-title">Collection</h4>
+                        <ul class="filter-list">
+                            <li class="filter-item active" onclick="setCollectionFilter('all', this)">All Collections</li>
+                            <li class="filter-item" onclick="setCollectionFilter('Golden Essentials', this)">Golden Essentials</li>
+                            <li class="filter-item" onclick="setCollectionFilter('Celestial Dreams', this)">Celestial Dreams</li>
+                            <li class="filter-item" onclick="setCollectionFilter('Pearl Elegance', this)">Pearl Elegance</li>
+                            <li class="filter-item" onclick="setCollectionFilter('Diamond Signature', this)">Diamond Signature</li>
+                        </ul>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4 class="filter-title">Price Filter (₱)</h4>
+                        <div class="price-range-inputs">
+                            <input type="number" id="price-min" class="price-input" placeholder="Min" onchange="renderShop()">
+                            <span style="color: var(--text-muted);">-</span>
+                            <input type="number" id="price-max" class="price-input" placeholder="Max" onchange="renderShop()">
+                        </div>
+                    </div>
+
+                    <button class="btn-outline-gold" style="width: 100%; font-size: 0.7rem;" onclick="resetFilters()">Reset All Filters</button>
+                </aside>
+
+                <!-- Products Display -->
+                <main>
+                    <div class="products-grid" id="shop-products-grid">
+                        <!-- Populated by JS -->
+                    </div>
+                </main>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 3: COLLECTIONS -->
+    <section id="collections-page" class="page-section">
+        <div class="container">
+            <div class="section-title-wrap">
+                <span class="section-subtitle">Artistry Unveiled</span>
+                <h2 class="section-title">The JANNÉRA Universes</h2>
+            </div>
+            <div class="collections-grid" style="grid-template-columns: 1fr;">
+                <!-- Wide Detailed Banner 1 -->
+                <div class="collection-card" style="height: 400px;" onclick="filterByCollection('Golden Essentials')">
+                    <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&q=80&w=1600" class="collection-img" alt="Golden Essentials">
+                    <div class="collection-overlay">
+                        <span class="section-subtitle">Vol. I</span>
+                        <h3 class="collection-title">Golden Essentials</h3>
+                        <p class="collection-desc" style="max-width: 600px;">A study in pure 18k yellow and rose gold. Fluid lines meets architectural integrity. Designed to be stacked, layered, and worn every day.</p>
+                        <button class="btn-gold" style="width: fit-content;">View 8 Pieces</button>
+                    </div>
+                </div>
+                <!-- Wide Detailed Banner 2 -->
+                <div class="collection-card" style="height: 400px;" onclick="filterByCollection('Pearl Elegance')">
+                    <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&q=80&w=1600" class="collection-img" alt="Pearl Elegance">
+                    <div class="collection-overlay">
+                        <span class="section-subtitle">Vol. II</span>
+                        <h3 class="collection-title">Pearl Elegance</h3>
+                        <p class="collection-desc" style="max-width: 600px;">Hand-selected South Sea pearls paired with subtle pavé settings. Timeless luster meets avant-garde design.</p>
+                        <button class="btn-gold" style="width: fit-content;">View 6 Pieces</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 4: PRODUCT DETAIL -->
+    <section id="product-detail-page" class="page-section">
+        <div class="container">
+            <div class="product-detail-container" id="product-detail-content">
+                <!-- Dynamically populated via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 5: CHECKOUT -->
+    <section id="checkout-page" class="page-section">
+        <div class="container">
+            <div class="section-title-wrap" style="margin-bottom: 2rem;">
+                <span class="section-subtitle">Secure Luxury Checkout</span>
+                <h2 class="section-title">Finalize Your Order</h2>
+            </div>
+
+            <div class="checkout-layout">
+                <div>
+                    <!-- Address Info -->
+                    <div class="checkout-section-box">
+                        <h3 class="checkout-title">1. Shipping Information</h3>
+                        <form id="checkout-form">
+                            <div class="form-group">
+                                <label class="form-label">Full Name</label>
+                                <input type="text" class="form-input" id="co-name" required placeholder="e.g. Maria Santos">
+                            </div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                                <div class="form-group">
+                                    <label class="form-label">Email Address</label>
+                                    <input type="email" class="form-input" id="co-email" required placeholder="maria@example.com">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Phone Number</label>
+                                    <input type="tel" class="form-input" id="co-phone" required placeholder="0917 123 4567">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Complete Street Address</label>
+                                <input type="text" class="form-input" id="co-address" required placeholder="Unit, Building, Street Name">
+                            </div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem;">
+                                <div class="form-group">
+                                    <label class="form-label">City</label>
+                                    <input type="text" class="form-input" id="co-city" required placeholder="Makati City">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Province</label>
+                                    <input type="text" class="form-input" id="co-province" required placeholder="Metro Manila">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Postal Code</label>
+                                    <input type="text" class="form-input" id="co-zip" required placeholder="1226">
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Payment Method -->
+                    <div class="checkout-section-box">
+                        <h3 class="checkout-title">2. Payment Method</h3>
+                        <div class="payment-methods">
+                            <div class="payment-option active" onclick="selectPayment(this, 'COD')">
+                                <i class="fa-solid fa-hand-holding-dollar"></i>
+                                <span>Cash on Delivery</span>
+                            </div>
+                            <div class="payment-option" onclick="selectPayment(this, 'GCash')">
+                                <i class="fa-solid fa-mobile-screen-button"></i>
+                                <span>GCash Express</span>
+                            </div>
+                            <div class="payment-option" onclick="selectPayment(this, 'Card')">
+                                <i class="fa-regular fa-credit-card"></i>
+                                <span>Credit / Debit Card</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Summary Sidebar -->
+                <div class="checkout-section-box" style="height: fit-content;">
+                    <h3 class="checkout-title">Order Summary</h3>
+                    <div id="checkout-summary-items" style="display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.5rem;">
+                        <!-- JS inserted items -->
+                    </div>
+                    <div style="border-top: 1px solid var(--border-gold-subtle); padding-top: 1rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9rem;">
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="color: var(--text-muted);">Subtotal</span>
+                            <span id="co-subtotal">₱0</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="color: var(--text-muted);">Insured Express Shipping</span>
+                            <span style="color: var(--accent-gold);">COMPLIMENTARY</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; font-size: 1.3rem; font-family: var(--font-serif); margin-top: 1rem; border-top: 1px dashed var(--border-gold-subtle); padding-top: 1rem;">
+                            <span>Total</span>
+                            <span id="co-total" style="color: var(--accent-gold);">₱0</span>
+                        </div>
+                    </div>
+                    <button class="btn-gold" style="width: 100%; margin-top: 2rem;" onclick="processOrder()">Place Order <i class="fa-solid fa-lock"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 6: ORDER CONFIRMED -->
+    <section id="order-confirmed-page" class="page-section">
+        <div class="container">
+            <div class="confirmation-box" id="confirmation-details">
+                <!-- Dynamically populated via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 7: USER ACCOUNT / ORDERS -->
+    <section id="account-page" class="page-section">
+        <div class="container">
+            <div class="section-title-wrap" style="margin-bottom: 2rem;">
+                <span class="section-subtitle">Private Suite</span>
+                <h2 class="section-title" id="welcome-user-title">My Account</h2>
+            </div>
+
+            <div style="max-width: 900px; margin: 0 auto;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; background: var(--bg-card); padding: 1.5rem; border-radius: var(--radius-sm); border: 1px solid var(--border-gold-subtle);">
+                    <div>
+                        <span style="font-size: 0.75rem; letter-spacing: 0.1em; color: var(--accent-gold); text-transform: uppercase;">Logged in as</span>
+                        <h4 id="user-display-email" style="font-size: 1.1rem; color: var(--text-primary);">user@jannera.com</h4>
+                    </div>
+                    <button class="btn-outline-gold" style="padding: 0.5rem 1rem; font-size: 0.70rem;" onclick="logout()">Sign Out</button>
+                </div>
+
+                <h3 class="serif" style="font-size: 1.8rem; margin-bottom: 1.5rem; color: var(--accent-gold);">Order History</h3>
+                <div id="orders-history-list" style="display: flex; flex-direction: column; gap: 1.5rem;">
+                    <!-- JS Inserted Order History Cards -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 8: ABOUT US -->
+    <section id="about-page" class="page-section">
+        <div class="container">
+            <div class="story-hero">
+                <img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&q=80&w=1600" alt="Atelier Craftsman">
+                <div class="story-hero-text">
+                    <span class="section-subtitle">Our Heritage</span>
+                    <h1 class="serif" style="font-size: clamp(2.5rem, 5vw, 4rem); max-width: 800px;">“Jewelry is not merely an ornament; it is an heirloom of human emotion.”</h1>
+                </div>
+            </div>
+
+            <div class="story-grid">
+                <div>
+                    <span class="section-subtitle">The Story Behind JANNÉRA</span>
+                    <h2 class="serif" style="font-size: 2.8rem; margin-bottom: 1.5rem;">Born from a Obsession with Perfection</h2>
+                    <p style="color: var(--text-secondary); margin-bottom: 1.2rem; line-height: 1.8;">Founded in Manila with a vision to merge classical European goldsmithing with modern Asian sophistication, JANNÉRA represents the pinnacle of accessible high jewelry.</p>
+                    <p style="color: var(--text-secondary); line-height: 1.8;">Every jewel is sculpted by hand using ethically sourced materials, ensuring that when you slip on a JANNÉRA piece, you are wearing an unrepeatable work of art.</p>
+                </div>
+                <div>
+                    <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&q=80&w=800" style="border-radius: var(--radius-sm); border: 1px solid var(--border-gold-subtle);" alt="Pearl Details">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 9: CONTACT US -->
+    <section id="contact-page" class="page-section">
+        <div class="container">
+            <div class="section-title-wrap" style="margin-bottom: 2rem;">
+                <span class="section-subtitle">Concierge Services</span>
+                <h2 class="section-title">At Your Service</h2>
+            </div>
+
+            <div class="contact-layout">
+                <div class="contact-info-card">
+                    <h3 class="serif" style="font-size: 2rem; color: var(--accent-gold);">JANNÉRA Concierge</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Whether you seek guidance choosing an engagement ring or custom sizing advice, our specialists are at your disposal.</p>
+
+                    <div class="contact-item">
+                        <i class="fa-solid fa-envelope"></i>
+                        <div>
+                            <span style="font-size: 0.75rem; color: var(--accent-gold); text-transform: uppercase;">Email Us</span>
+                            <p style="color: var(--text-primary);">jannera.jewelry@gmail.com</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="fa-solid fa-phone"></i>
+                        <div>
+                            <span style="font-size: 0.75rem; color: var(--accent-gold); text-transform: uppercase;">Direct Line</span>
+                            <p style="color: var(--text-primary);">0916 000 0000</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="fa-brands fa-instagram"></i>
+                        <div>
+                            <span style="font-size: 0.75rem; color: var(--accent-gold); text-transform: uppercase;">Socials</span>
+                            <p style="color: var(--text-primary);">@jannera.jewelry</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checkout-section-box">
+                    <h3 class="serif" style="font-size: 1.8rem; margin-bottom: 1.5rem;">Send a Message</h3>
+                    <form onsubmit="handleContactSubmit(event)">
+                        <div class="form-group">
+                            <label class="form-label">Your Name</label>
+                            <input type="text" class="form-input" required placeholder="Camille Dela Cruz">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-input" required placeholder="camille@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Subject</label>
+                            <input type="text" class="form-input" required placeholder="Custom Fitting Inquiry">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Message</label>
+                            <textarea class="form-input" rows="4" required placeholder="How may we assist you today?"></textarea>
+                        </div>
+                        <button type="submit" class="btn-gold" style="width: 100%;">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+       MODALS & DRAWERS
+       ========================================== -->
+
+    <!-- LOGIN REQUIRED MODAL -->
+    <div class="modal-overlay" id="auth-modal">
+        <div class="luxury-modal">
+            <button class="modal-close" onclick="closeAuthModal()"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-icon"><i class="fa-solid fa-lock"></i></div>
+            <h3 class="modal-title">Login Required</h3>
+            <p class="modal-subtitle">Please log in or create an account to proceed with your luxury experience.</p>
+
+            <div class="auth-tabs">
+                <button class="auth-tab active" id="tab-login-btn" onclick="switchAuthTab('login')">Login</button>
+                <button class="auth-tab" id="tab-signup-btn" onclick="switchAuthTab('signup')">Create Account</button>
+            </div>
+
+            <form id="auth-form" onsubmit="handleAuthSubmit(event)">
+                <div class="form-group" id="group-name" style="display: none;">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" id="auth-name" class="form-input" placeholder="Maria Santos">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" id="auth-email" class="form-input" required placeholder="maria@example.com">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" id="auth-password" class="form-input" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn-gold" style="width: 100%; margin-top: 1rem;" id="auth-submit-btn">Login to Continue</button>
+            </form>
+
+            <button style="margin-top: 1.5rem; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em;" onclick="closeAuthModal()">Continue Browsing</button>
+        </div>
+    </div>
+
+    <!-- CART SIDE DRAWER -->
+    <div class="drawer-overlay" id="cart-drawer-overlay" onclick="toggleDrawer('cart-drawer')"></div>
+    <div class="side-drawer" id="cart-drawer">
+        <div class="drawer-header">
+            <h3 class="drawer-title serif">Jewelry Bag</h3>
+            <button onclick="toggleDrawer('cart-drawer')" style="font-size: 1.2rem; color: var(--text-muted);"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="drawer-items" id="cart-drawer-items">
+            <!-- JS Populated Items -->
+        </div>
+        <div class="drawer-footer">
+            <div class="subtotal-row">
+                <span>Subtotal</span>
+                <span id="cart-drawer-subtotal" style="color: var(--accent-gold);">₱0</span>
+            </div>
+            <button class="btn-gold" style="width: 100%;" onclick="proceedToCheckout()">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- WISHLIST SIDE DRAWER -->
+    <div class="drawer-overlay" id="wishlist-drawer-overlay" onclick="toggleDrawer('wishlist-drawer')"></div>
+    <div class="side-drawer" id="wishlist-drawer">
+        <div class="drawer-header">
+            <h3 class="drawer-title serif">Wishlist</h3>
+            <button onclick="toggleDrawer('wishlist-drawer')" style="font-size: 1.2rem; color: var(--text-muted);"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="drawer-items" id="wishlist-drawer-items">
+            <!-- JS Populated Items -->
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="brand-logo">JANNÉRA<span>.</span></a>
+                    <p>“Elegance, Made Yours.”<br>Crafting eternal memories through exquisite high jewelry designed in Manila.</p>
+                </div>
+                <div>
+                    <h4 class="footer-col-title">Navigation</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="switchPage('home'); return false;">Home</a></li>
+                        <li><a href="#" onclick="switchPage('shop'); return false;">Shop All</a></li>
+                        <li><a href="#" onclick="switchPage('collections'); return false;">Collections</a></li>
+                        <li><a href="#" onclick="switchPage('about'); return false;">Our Story</a></li>
+                        <li><a href="#" onclick="switchPage('contact'); return false;">Concierge</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-col-title">Client Care</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Bespoke Fitting</a></li>
+                        <li><a href="#">Shipping & Returns</a></li>
+                        <li><a href="#">Jewelry Maintenance</a></li>
+                        <li><a href="#">Lifetime Warranty</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-col-title">The Gazette</h4>
+                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.8rem;">Subscribe to receive private collection invitations and high jewelry insights.</p>
+                    <div class="newsletter-form">
+                        <input type="email" class="newsletter-input" placeholder="Your email address">
+                        <button class="btn-gold" style="padding: 0.7rem 1rem;"><i class="fa-solid fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright-bar">
+                © 2026 JANNÉRA High Jewelry Ltd. All Rights Reserved. Prototype created for presentation.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+       JAVASCRIPT LOGIC
+       ========================================== -->
+    <script>
+        /* ==========================================
+           1. 30+ REALISTIC PRODUCTS DATABASE
+           ========================================== */
+        const PRODUCTS = [
+            { id: 1, name: "Jannéra Éclat Solitaire Ring", category: "Rings", collection: "Diamond Signature", price: 12500, rating: 4.9, reviewCount: 128, image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&q=80&w=800", badge: "Best Seller", desc: "A breathtaking 1.5 carat oval-cut brilliant diamond resting on an 18k solid gold band with subtle micropavé accents.", material: "18K Solid Gold / VVS1 Diamond" },
+            { id: 2, name: "Aurelia Pearl Drop Necklace", category: "Necklaces", collection: "Pearl Elegance", price: 6750, rating: 4.8, reviewCount: 94, image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&q=80&w=800", badge: "New", desc: "Luminous South Sea cultured pearl suspended from a delicate champagne gold chain.", material: "18K Gold / South Sea Pearl" },
+            { id: 3, name: "Celeste Diamond Hoop Earrings", category: "Earrings", collection: "Celestial Dreams", price: 8900, rating: 5.0, reviewCount: 62, image: "https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&q=80&w=800", badge: "", desc: "Interlocking gold hoops embedded with hand-selected lab-grown diamonds for effortless shimmer.", material: "18K White Gold / Lab Diamonds" },
+            { id: 4, name: "Sovereign Rose Cuff Bracelet", category: "Bracelets", collection: "Golden Essentials", price: 4890, rating: 4.7, reviewCount: 41, image: "https://images.unsplash.com/photo-1611591475192-f018e6b1d4ef?auto=format&fit=crop&q=80&w=800", badge: "Limited", desc: "Solid rose gold contoured cuff designed to hug the wrist seamlessly.", material: "18K Rose Gold" },
+            { id: 5, name: "Lumière South Sea Pearl Ring", category: "Rings", collection: "Pearl Elegance", price: 7200, rating: 4.9, reviewCount: 88, image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&q=80&w=800", badge: "", desc: "A flawless 11mm golden South Sea pearl encased in a diamond halo setting.", material: "18K Yellow Gold / Golden Pearl" },
+            { id: 6, name: "Seraphina Tennis Bracelet", category: "Bracelets", collection: "Diamond Signature", price: 18500, rating: 5.0, reviewCount: 110, image: "https://images.unsplash.com/photo-1599643477877-530eb83abc8e?auto=format&fit=crop&q=80&w=800", badge: "Best Seller", desc: "A continuous ribbon of brilliant round diamonds weighing 4.0 total carats.", material: "18K White Gold / Brilliant Diamonds" },
+            { id: 7, name: "Monarch Sapphire Pendant", category: "Necklaces", collection: "Celestial Dreams", price: 9400, rating: 4.8, reviewCount: 37, image: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&q=80&w=800", badge: "", desc: "Deep blue Royal Ceylon sapphire framed by a halo of baguette-cut diamonds.", material: "18K White Gold / Ceylon Sapphire" },
+            { id: 8, name: "Verve Stackable Gold Ring Set", category: "Rings", collection: "Golden Essentials", price: 3850, rating: 4.9, reviewCount: 145, image: "https://images.unsplash.com/photo-1603561591411-07134e71a2a9?auto=format&fit=crop&q=80&w=800", badge: "Value Set", desc: "Trio of textured 18k yellow, rose, and white gold minimalist bands.", material: "18K Tri-Color Gold" },
+            { id: 9, name: "Odyssey Emerald Cut Earrings", category: "Earrings", collection: "Diamond Signature", price: 11200, rating: 4.9, reviewCount: 29, image: "https://images.unsplash.com/photo-1535632787350-4e68ef0ac584?auto=format&fit=crop&q=80&w=800", badge: "Exclusive", desc: "Clean emerald-cut stones suspended from architectural lever-back ear wires.", material: "18K Platinum / Lab Diamonds" },
+            { id: 10, name: "Helios Sunburst Medallion", category: "Necklaces", collection: "Golden Essentials", price: 5490, rating: 4.7, reviewCount: 82, image: "https://images.unsplash.com/photo-1611591475155-2268b8a07172?auto=format&fit=crop&q=80&w=800", badge: "", desc: "Engraved vintage-inspired sun medallion crafted in heavy gold.", material: "18K Yellow Gold" },
+            { id: 11, name: "Nocturne Black Tahitian Pearl Ring", category: "Rings", collection: "Pearl Elegance", price: 8100, rating: 4.8, reviewCount: 53, image: "https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&q=80&w=800", badge: "", desc: "Rare iridescent peacock Tahitian pearl sitting on a pavé split shank band.", material: "18K Gold / Tahitian Pearl" },
+            { id: 12, name: "Elysian Bridal Jewelry Set", category: "Jewelry Sets", collection: "Diamond Signature", price: 28900, rating: 5.0, reviewCount: 47, image: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&q=80&w=800", badge: "Bridal", desc: "Complete luxury set including pendant necklace, drop earrings, and solitaire ring.", material: "18K White Gold / VVS Diamonds" },
+            { id: 13, name: "Atelier Chain Link Bracelet", category: "Bracelets", collection: "Golden Essentials", price: 3250, rating: 4.8, reviewCount: 168, image: "https://images.unsplash.com/photo-1611591475192-f018e6b1d4ef?auto=format&fit=crop&q=80&w=800", badge: "", desc: "Interlocking bold paperclip links finished with a custom signature clasp.", material: "18K Gold Plated Vermeil" },
+            { id: 14, name: "Luna Diamond Crescent Pins", category: "Earrings", collection: "Celestial Dreams", price: 2490, rating: 4.7, reviewCount: 76, image: "https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&q=80&w=800", badge: "", desc: "Delicate crescent moon climber studs with micro-pavé sparkling details.", material: "14K Solid Gold" },
+            { id: 15, name: "Venus Rose Quartz Choker", category: "Necklaces", collection: "Everyday Romance", price: 4250, rating: 4.6, reviewCount: 39, image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&q=80&w=800", badge: "", desc: "Soft blush rose quartz gemstone set in handmade rose gold prongs.", material: "18K Rose Gold / Rose Quartz" },
+            { id: 16, name: "Astral Diamond Eternity Band", category: "Rings", collection: "Diamond Signature", price: 9800, rating: 4.9, reviewCount: 112, image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&q=80&w=800", badge: "Popular", desc: "Full eternity ring featuring 2.5 carats of seamless cushion-cut diamonds.", material: "18K Platinum / Diamonds" },
+            { id: 17, name: "Palais Pearl Strand Necklace", category: "Pearls", collection: "Pearl Elegance", price: 14500, rating: 5.0, reviewCount: 31, image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&q=80&w=800", badge: "Heritage", desc: "Hand-knotted 18-inch strand of perfectly matched 8.5mm Akoya freshwater pearls.", material: "Akoya Pearls / 18K Gold Clasp" },
+            { id: 18, name: "Halo Solitaire Studs", category: "Earrings", collection: "Diamond Signature", price: 5800, rating: 4.9, reviewCount: 210, image: "https://images.unsplash.com/photo-1535632787350-4e68ef0ac584?auto=format&fit=crop&q=80&w=800", badge: "Essential", desc: "Classic round diamond studs surrounded by a luminous micro-halo.", material: "18K White Gold" },
+            { id: 19, name: "Baroque Pearl Asymmetric Drops", category: "Earrings", collection: "Pearl Elegance", price: 3490, rating: 4.8, reviewCount: 84, image: "https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&q=80&w=800", badge: "", desc: "Naturally organic baroque pearls dangling from sculpted gold organic branches.", material: "18K Gold / Baroque Pearls" },
+            { id: 20, name: "Ophelia Ruby Vintage Ring", category: "Rings", collection: "Celestial Dreams", price: 11800, rating: 4.9, reviewCount: 44, image: "https://images.unsplash.com/photo-1603561591411-07134e71a2a9?auto=format&fit=crop&q=80&w=800", badge: "Vintage", desc: "Pigeon blood ruby encircled by art-deco styled tapered diamond baguettes.", material: "18K Yellow Gold / Ruby" },
+            { id: 21, name: "Zephyr Gold Threader Earrings", category: "Earrings", collection: "Golden Essentials", price: 1850, rating: 4.7, reviewCount: 95, image: "https://images.unsplash.com/photo-1535632787350-4e68ef0ac584?auto=format&fit=crop&q=80&w=800", badge: "", desc: "Ultra-lightweight solid gold threader chains that dance with every movement.", material: "14K Gold" },
+            { id: 22, name: "Solstice Diamond Bangle", category: "Bracelets", collection: "Diamond Signature", price: 13200, rating: 5.0, reviewCount: 58, image: "https://images.unsplash.com/photo-1599643477877-530eb83abc8e?auto=format&fit=crop&q=80&w=800", badge: "", desc: "Hinged oval bangle featuring a central diamond constellation motif.", material: "18K Yellow Gold" },
+            { id: 23, name: "Crown Imperial Marquise Ring", category: "Rings", collection: "Diamond Signature", price: 15400, rating: 4.9, reviewCount: 36, image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&q=80&w=800", badge: "", desc: "Elongated marquise-cut center diamond framed by a tiara-style gold crest.", material: "18K Platinum" },
+            { id: 24, name: "Minerva Serpent Wrap Ring", category: "Rings", collection: "Golden Essentials", price: 4600, rating: 4.8, reviewCount: 71, image: "https://images.unsplash.com/photo-1603561591411-07134e71a2a9?auto=format&fit=crop&q=80&w=800", badge: "", desc: "Coiled serpent motif embedded with emerald eyes and engraved scales.", material: "18K Gold / Emerald Eyes" },
+            { id: 25, name: "Siren Pearl & Diamond Lariat", category: "Necklaces", collection: "Pearl Elegance", price: 8900, rating: 4.9, reviewCount: 63, image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&q=80&w=800", badge: "Trending", desc: "Adjustable Y-lariat necklace terminating in a cascading sea pearl.", material: "18K Gold / South Sea Pearl" },
+            { id: 26, name: "Eternity Pearl Stud Set", category: "Jewelry Sets", collection: "Pearl Elegance", price: 5200, rating: 4.8, reviewCount: 104, image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&q=80&w=800", badge: "", desc: "Matching freshwater pearl stud earrings and pendant pair in velvet presentation box.", material: "18K Gold / Fresh Pearls" },
+            { id: 27, name: "Infinitum Diamond Pendant", category: "Necklaces", collection: "Diamond Signature", price: 7800, rating: 4.9, reviewCount: 91, image: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&q=80&w=800", badge: "", desc: "Sculpted infinity loop encrusted with 0.8 carats of pavé diamonds.", material: "18K White Gold" },
+            { id: 28, name: "Rosette Pink Sapphire Ring", category: "Rings", collection: "Everyday Romance", price: 8600, rating: 4.9, reviewCount: 52, image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&q=80&w=800", badge: "", desc: "Unheated Madagascan pink sapphire set in romantic rose gold prongs.", material: "18K Rose Gold / Sapphire" },
+            { id: 29, name: "Gilded Goddess Statement Choker", category: "Necklaces", collection: "Golden Essentials", price: 16500, rating: 5.0, reviewCount: 22, image: "https://images.unsplash.com/photo-1611591475155-2268b8a07172?auto=format&fit=crop&q=80&w=800", badge: "Haute Couture", desc: "Hand-hammered gold collar choker designed to curve effortlessly along the collarbone.", material: "18K Solid Gold" },
+            { id: 30, name: "Astra Starburst Diamond Studs", category: "Earrings", collection: "Celestial Dreams", price: 3950, rating: 4.8, reviewCount: 133, image: "https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&q=80&w=800", badge: "", desc: "Radiant eight-point star studs set with center brilliant-cut diamonds.", material: "14K Solid Yellow Gold" }
+        ];
+
+        /* REALISTIC REVIEWS DATA MAP */
+        const SAMPLE_REVIEWS = [
+            { name: "Maria S.", date: "August 10, 2026", rating: 5, text: "I bought this for my sister's birthday and she absolutely loved it. The velvet packaging was surprisingly beautiful too.", verified: true },
+            { name: "Andrea L.", date: "July 28, 2026", rating: 5, text: "The necklace is very delicate and elegant. I was worried that it might look different from photos, but it actually looks even better in person.", verified: true },
+            { name: "Camille D.", date: "June 15, 2026", rating: 5, text: "Really happy with this purchase. The size was accurate and the piece feels comfortable enough to wear all day without catching.", verified: true },
+            { name: "Patricia M.", date: "May 02, 2026", rating: 4, text: "Exquisite craftsmanship! Shipping to Cebu took just 2 days. Truly high jewelry standard.", verified: true }
+        ];
+
+        /* ==========================================
+           2. STATE MANAGEMENT & LOCALSTORAGE
+           ========================================== */
+        let state = {
+            currentUser: JSON.parse(localStorage.getItem('jannera_user')) || null,
+            cart: JSON.parse(localStorage.getItem('jannera_cart')) || [],
+            wishlist: JSON.parse(localStorage.getItem('jannera_wishlist')) || [],
+            orders: JSON.parse(localStorage.getItem('jannera_orders')) || [],
+            currentFilterCategory: 'all',
+            currentFilterCollection: 'all',
+            pendingAction: null // Holds action if user was intercepted by login
+        };
+
+        function saveState() {
+            localStorage.setItem('jannera_user', JSON.stringify(state.currentUser));
+            localStorage.setItem('jannera_cart', JSON.stringify(state.cart));
+            localStorage.setItem('jannera_wishlist', JSON.stringify(state.wishlist));
+            localStorage.setItem('jannera_orders', JSON.stringify(state.orders));
+            updateBadges();
+        }
+
+        function updateBadges() {
+            const cartTotalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cart-count').innerText = cartTotalQty;
+            document.getElementById('wishlist-count').innerText = state.wishlist.length;
+        }
+
+        /* ==========================================
+           3. ROUTING & SECTION SWITCHING
+           ========================================== */
+        function switchPage(pageId) {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(s => s.classList.remove('active'));
+
+            const target = document.getElementById(pageId + '-page');
+            if (target) {
+                target.classList.add('active');
+            }
+
+            // Update Nav active styling
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('onclick') && link.getAttribute('onclick').includes(pageId)) {
+                    link.classList.add('active');
+                }
+            });
+
+            // Special initializations per page
+            if (pageId === 'shop') renderShop();
+            if (pageId === 'checkout') renderCheckoutSummary();
+            if (pageId === 'account') renderAccountPage();
+        }
+
+        /* ==========================================
+           4. RENDERERS (SHOP, DETAILS, CARTS)
+           ========================================== */
+        function formatPHP(amount) {
+            return '₱' + amount.toLocaleString('en-PH');
+        }
+
+        function renderShop() {
+            const container = document.getElementById('shop-products-grid');
+            if (!container) return;
+
+            const searchVal = document.getElementById('search-input').value.toLowerCase();
+            const sortVal = document.getElementById('sort-select').value;
+            const minPrice = parseFloat(document.getElementById('price-min').value) || 0;
+            const maxPrice = parseFloat(document.getElementById('price-max').value) || Infinity;
+
+            let filtered = PRODUCTS.filter(p => {
+                const matchesCategory = state.currentFilterCategory === 'all' || p.category === state.currentFilterCategory;
+                const matchesCollection = state.currentFilterCollection === 'all' || p.collection === state.currentFilterCollection;
+                const matchesSearch = p.name.toLowerCase().includes(searchVal) || p.desc.toLowerCase().includes(searchVal);
+                const matchesPrice = p.price >= minPrice && p.price <= maxPrice;
+                return matchesCategory && matchesCollection && matchesSearch && matchesPrice;
+            });
+
+            // Sorting
+            if (sortVal === 'price-low') filtered.sort((a, b) => a.price - b.price);
+            if (sortVal === 'price-high') filtered.sort((a, b) => b.price - a.price);
+            if (sortVal === 'rating') filtered.sort((a, b) => b.rating - a.rating);
+
+            document.getElementById('results-count').innerText = `Showing ${filtered.length} products`;
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 4rem; color: var(--text-muted);">
+                    <i class="fa-solid fa-gem" style="font-size: 3rem; margin-bottom: 1rem; color: var(--accent-gold);"></i>
+                    <p>No exquisite pieces matched your search criteria.</p>
+                </div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(p => {
+                const isWish = state.wishlist.some(w => w.id === p.id);
+                return `
+                <div class="product-card">
+                    <div class="product-img-wrap">
+                        ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ''}
+                        <button class="btn-wishlist-card ${isWish ? 'active' : ''}" onclick="toggleWishlist(${p.id})">
+                            <i class="${isWish ? 'fa-solid' : 'fa-regular'} fa-heart"></i>
+                        </button>
+                        <img src="${p.image}" alt="${p.name}" class="product-img" onclick="openProductDetails(${p.id})">
+                        <div class="product-actions-hover">
+                            <button class="btn-gold" style="padding: 0.6rem 1rem; font-size: 0.7rem;" onclick="handleAddToCart(${p.id})">Add to Bag</button>
+                            <button class="btn-outline-gold" style="padding: 0.6rem 1rem; font-size: 0.7rem;" onclick="openProductDetails(${p.id})">View</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">${p.category}</span>
+                        <h4 class="product-title" onclick="openProductDetails(${p.id})">${p.name}</h4>
+                        <div class="product-rating">
+                            ${'★'.repeat(Math.floor(p.rating))}${p.rating % 1 !== 0 ? '★' : ''}
+                            <span>${p.rating} (${p.reviewCount})</span>
+                        </div>
+                        <div class="product-price-row">
+                            <span class="product-price">${formatPHP(p.price)}</span>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function renderHomeFeatured() {
+            const container = document.getElementById('home-featured-grid');
+            if (!container) return;
+            const featured = PRODUCTS.slice(0, 4);
+            container.innerHTML = featured.map(p => `
+                <div class="product-card">
+                    <div class="product-img-wrap">
+                        ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ''}
+                        <img src="${p.image}" alt="${p.name}" class="product-img" onclick="openProductDetails(${p.id})">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">${p.category}</span>
+                        <h4 class="product-title" onclick="openProductDetails(${p.id})">${p.name}</h4>
+                        <div class="product-price-row">
+                            <span class="product-price">${formatPHP(p.price)}</span>
+                            <button class="btn-outline-gold" style="padding: 0.4rem 0.8rem; font-size: 0.7rem;" onclick="handleAddToCart(${p.id})">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openProductDetails(id) {
+            const p = PRODUCTS.find(item => item.id === id);
+            if (!p) return;
+
+            const container = document.getElementById('product-detail-content');
+            container.innerHTML = `
+                <div class="gallery-wrap">
+                    <div class="gallery-thumbs">
+                        <img src="${p.image}" class="thumb-img active" onclick="changeMainDetailImg(this.src)">
+                        <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&q=80&w=800" class="thumb-img" onclick="changeMainDetailImg(this.src)">
+                        <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&q=80&w=800" class="thumb-img" onclick="changeMainDetailImg(this.src)">
+                    </div>
+                    <div class="gallery-main">
+                        <img src="${p.image}" id="main-detail-img" class="main-detail-img">
+                    </div>
+                </div>
+
+                <div class="detail-info">
+                    <span style="font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent-gold);">${p.collection}</span>
+                    <h1 class="detail-title serif">${p.name}</h1>
+                    <div class="product-rating" style="font-size: 0.9rem; margin-bottom: 1rem;">
+                        ★★★★★ <span>${p.rating} (${p.reviewCount} verified reviews)</span>
+                    </div>
+                    <div class="detail-price">${formatPHP(p.price)}</div>
+                    <p class="detail-desc">${p.desc}</p>
+
+                    <div class="detail-meta-list">
+                        <div class="detail-meta-item">
+                            <span class="detail-meta-label">Materials</span>
+                            <span style="color: var(--text-primary);">${p.material}</span>
+                        </div>
+                        <div class="detail-meta-item">
+                            <span class="detail-meta-label">Shipping</span>
+                            <span style="color: var(--text-primary);">Complimentary Insured Express (2-3 Business Days)</span>
+                        </div>
+                        <div class="detail-meta-item">
+                            <span class="detail-meta-label">Authenticity</span>
+                            <span style="color: var(--text-primary);">Includes JANNÉRA Certificate of Gold Purity & Diamond Origin</span>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; align-items: center; gap: 1.5rem;">
+                        <div class="qty-picker">
+                            <button class="qty-btn" onclick="updateDetailQty(-1)">-</button>
+                            <input type="text" id="detail-qty-val" value="1" readonly class="qty-input">
+                            <button class="qty-btn" onclick="updateDetailQty(1)">+</button>
+                        </div>
+                    </div>
+
+                    <div class="detail-cta-group">
+                        <button class="btn-gold" style="flex: 1;" onclick="handleAddToCart(${p.id}, getDetailQty())">Add To Bag</button>
+                        <button class="btn-outline-gold" style="flex: 1;" onclick="handleBuyNow(${p.id})">Buy Now</button>
+                    </div>
+                </div>
+
+                <!-- Product Reviews Section -->
+                <div class="reviews-section" style="grid-column: 1/-1;">
+                    <div class="section-title-wrap" style="text-align: left; margin-bottom: 2rem;">
+                        <span class="section-subtitle">Client Experiences</span>
+                        <h3 class="serif" style="font-size: 2.2rem;">Ratings & Verified Reviews</h3>
+                    </div>
+
+                    <div class="reviews-summary">
+                        <div class="overall-score">
+                            <div class="score-number">${p.rating}</div>
+                            <div style="color: var(--accent-gold); margin-bottom: 0.5rem;">★★★★★</div>
+                            <span style="font-size: 0.8rem; color: var(--text-muted);">${p.reviewCount} customer ratings</span>
+                        </div>
+                        <div class="rating-bars">
+                            <div class="rating-bar-row">
+                                <span>5 ★</span>
+                                <div class="bar-bg"><div class="bar-fill" style="width: 92%;"></div></div>
+                                <span>92%</span>
+                            </div>
+                            <div class="rating-bar-row">
+                                <span>4 ★</span>
+                                <div class="bar-bg"><div class="bar-fill" style="width: 8%;"></div></div>
+                                <span>8%</span>
+                            </div>
+                            <div class="rating-bar-row">
+                                <span>3 ★</span>
+                                <div class="bar-bg"><div class="bar-fill" style="width: 0%;"></div></div>
+                                <span>0%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="reviews-list">
+                        ${SAMPLE_REVIEWS.map(r => `
+                            <div class="review-card">
+                                <div class="review-header">
+                                    <div class="reviewer-name">
+                                        ${r.name}
+                                        <span class="verified-badge"><i class="fa-solid fa-circle-check"></i> Verified Purchase</span>
+                                    </div>
+                                    <span class="review-date">${r.date}</span>
+                                </div>
+                                <div style="color: var(--accent-gold); font-size: 0.8rem; margin-bottom: 0.6rem;">${'★'.repeat(r.rating)}</div>
+                                <p class="review-text">${r.text}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+
+            switchPage('product-detail');
+        }
+
+        function changeMainDetailImg(src) {
+            document.getElementById('main-detail-img').src = src;
+            document.querySelectorAll('.thumb-img').forEach(t => {
+                t.classList.remove('active');
+                if (t.src === src) t.classList.add('active');
+            });
+        }
+
+        function updateDetailQty(delta) {
+            const el = document.getElementById('detail-qty-val');
+            let val = parseInt(el.value) || 1;
+            val = Math.max(1, val + delta);
+            el.value = val;
+        }
+
+        function getDetailQty() {
+            const el = document.getElementById('detail-qty-val');
+            return el ? parseInt(el.value) || 1 : 1;
+        }
+
+        /* ==========================================
+           5. INTERCEPT LOGIC (AUTH REQUIRED)
+           ========================================== */
+        function requireAuth(actionCallback) {
+            if (state.currentUser) {
+                actionCallback();
+            } else {
+                state.pendingAction = actionCallback;
+                openAuthModal();
+            }
+        }
+
+        function handleAddToCart(productId, qty = 1) {
+            requireAuth(() => {
+                const prod = PRODUCTS.find(p => p.id === productId);
+                const existing = state.cart.find(c => c.id === productId);
+                if (existing) {
+                    existing.qty += qty;
+                } else {
+                    state.cart.push({ ...prod, qty });
+                }
+                saveState();
+                showToast(`"${prod.name}" added to your bag.`);
+                renderCartDrawer();
+                toggleDrawer('cart-drawer');
+            });
+        }
+
+        function handleBuyNow(productId) {
+            requireAuth(() => {
+                const prod = PRODUCTS.find(p => p.id === productId);
+                const existing = state.cart.find(c => c.id === productId);
+                if (!existing) {
+                    state.cart.push({ ...prod, qty: 1 });
+                }
+                saveState();
+                renderCartDrawer();
+                switchPage('checkout');
+            });
+        }
+
+        function toggleWishlist(productId) {
+            requireAuth(() => {
+                const idx = state.wishlist.findIndex(w => w.id === productId);
+                const prod = PRODUCTS.find(p => p.id === productId);
+                if (idx > -1) {
+                    state.wishlist.splice(idx, 1);
+                    showToast(`Removed from wishlist.`);
+                } else {
+                    state.wishlist.push(prod);
+                    showToast(`Saved to wishlist.`);
+                }
+                saveState();
+                renderShop();
+                renderWishlistDrawer();
+            });
+        }
+
+        function handleAccountClick() {
+            if (state.currentUser) {
+                switchPage('account');
+            } else {
+                openAuthModal();
+            }
+        }
+
+        /* ==========================================
+           6. CART & WISHLIST DRAWERS
+           ========================================== */
+        function toggleDrawer(drawerId) {
+            const drawer = document.getElementById(drawerId);
+            const overlay = document.getElementById(drawerId + '-overlay');
+            if (drawer && overlay) {
+                const isOpen = drawer.classList.contains('open');
+                if (!isOpen) {
+                    if (drawerId === 'cart-drawer') renderCartDrawer();
+                    if (drawerId === 'wishlist-drawer') renderWishlistDrawer();
+                    drawer.classList.add('open');
+                    overlay.classList.add('active');
+                } else {
+                    drawer.classList.remove('open');
+                    overlay.classList.remove('active');
+                }
+            }
+        }
+
+        function renderCartDrawer() {
+            const container = document.getElementById('cart-drawer-items');
+            if (state.cart.length === 0) {
+                container.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:3rem 0;">Your jewelry bag is empty.</p>`;
+                document.getElementById('cart-drawer-subtotal').innerText = '₱0';
+                return;
+            }
+
+            let subtotal = 0;
+            container.innerHTML = state.cart.map(item => {
+                const itemTotal = item.price * item.qty;
+                subtotal += itemTotal;
+                return `
+                <div class="drawer-item">
+                    <img src="${item.image}" class="drawer-item-img">
+                    <div class="drawer-item-details">
+                        <h4 class="drawer-item-title">${item.name}</h4>
+                        <span class="drawer-item-price">${formatPHP(item.price)}</span>
+                        <div style="font-size:0.8rem; color:var(--text-muted); margin-top:0.3rem;">Qty: ${item.qty}</div>
+                    </div>
+                    <button class="drawer-item-remove" onclick="removeCartItem(${item.id})"><i class="fa-solid fa-trash"></i></button>
+                </div>`;
+            }).join('');
+
+            document.getElementById('cart-drawer-subtotal').innerText = formatPHP(subtotal);
+        }
+
+        function removeCartItem(id) {
+            state.cart = state.cart.filter(item => item.id !== id);
+            saveState();
+            renderCartDrawer();
+        }
+
+        function renderWishlistDrawer() {
+            const container = document.getElementById('wishlist-drawer-items');
+            if (state.wishlist.length === 0) {
+                container.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:3rem 0;">Your wishlist is empty.</p>`;
+                return;
+            }
+
+            container.innerHTML = state.wishlist.map(item => `
+                <div class="drawer-item">
+                    <img src="${item.image}" class="drawer-item-img">
+                    <div class="drawer-item-details">
+                        <h4 class="drawer-item-title">${item.name}</h4>
+                        <span class="drawer-item-price">${formatPHP(item.price)}</span>
+                        <div style="margin-top:0.5rem;">
+                            <button class="btn-gold" style="padding:0.3rem 0.6rem; font-size:0.65rem;" onclick="moveWishlistToCart(${item.id})">Move to Bag</button>
+                        </div>
+                    </div>
+                    <button class="drawer-item-remove" onclick="toggleWishlist(${item.id})"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+            `).join('');
+        }
+
+        function moveWishlistToCart(id) {
+            toggleWishlist(id); // remove from wishlist
+            handleAddToCart(id);
+        }
+
+        /* ==========================================
+           7. CHECKOUT & ORDERS
+           ========================================== */
+        function proceedToCheckout() {
+            toggleDrawer('cart-drawer');
+            requireAuth(() => {
+                if (state.cart.length === 0) {
+                    showToast("Your bag is empty!");
+                    return;
+                }
+                switchPage('checkout');
+            });
+        }
+
+        function renderCheckoutSummary() {
+            const container = document.getElementById('checkout-summary-items');
+            let subtotal = 0;
+
+            container.innerHTML = state.cart.map(item => {
+                subtotal += item.price * item.qty;
+                return `
+                <div style="display:flex; gap:1rem; align-items:center;">
+                    <img src="${item.image}" style="width:50px; height:50px; object-fit:cover; border-radius:4px;">
+                    <div style="flex-grow:1;">
+                        <h5 style="font-size:0.85rem;">${item.name}</h5>
+                        <span style="font-size:0.75rem; color:var(--text-muted);">Qty: ${item.qty}</span>
+                    </div>
+                    <span style="font-family:var(--font-serif); color:var(--accent-gold);">${formatPHP(item.price * item.qty)}</span>
+                </div>`;
+            }).join('');
+
+            document.getElementById('co-subtotal').innerText = formatPHP(subtotal);
+            document.getElementById('co-total').innerText = formatPHP(subtotal);
+
+            // Pre-fill user data if available
+            if (state.currentUser) {
+                document.getElementById('co-name').value = state.currentUser.name || '';
+                document.getElementById('co-email').value = state.currentUser.email || '';
+            }
+        }
+
+        let selectedPaymentMethod = 'COD';
+        function selectPayment(el, method) {
+            document.querySelectorAll('.payment-option').forEach(o => o.classList.remove('active'));
+            el.classList.add('active');
+            selectedPaymentMethod = method;
+        }
+
+        function processOrder() {
+            const name = document.getElementById('co-name').value;
+            const address = document.getElementById('co-address').value;
+            if (!name || !address) {
+                showToast("Please complete shipping information.");
+                return;
+            }
+
+            const total = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            const orderNum = 'JAN-' + Math.floor(100000 + Math.random() * 900000);
+            const orderDate = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+
+            const newOrder = {
+                orderNumber: orderNum,
+                date: orderDate,
+                items: [...state.cart],
+                total: total,
+                paymentMethod: selectedPaymentMethod,
+                shippingAddress: address,
+                status: 'Processing'
+            };
+
+            state.orders.unshift(newOrder);
+            state.cart = [];
+            saveState();
+
+            // Render Confirmation View
+            const confirmBox = document.getElementById('confirmation-details');
+            confirmBox.innerHTML = `
+                <div class="confirm-check"><i class="fa-solid fa-check"></i></div>
+                <span class="section-subtitle">Thank You For Your Order</span>
+                <h1 class="serif" style="font-size:3rem; margin-bottom:1rem;">Order Confirmed</h1>
+                <p style="color:var(--text-secondary); margin-bottom:2rem;">Order reference: <strong style="color:var(--accent-gold);">${orderNum}</strong></p>
+                
+                <div style="background:var(--bg-base); padding:1.5rem; border-radius:var(--radius-sm); border:1px solid var(--border-gold-subtle); text-align:left; margin-bottom:2rem;">
+                    <h4 style="color:var(--accent-gold); margin-bottom:1rem;" class="serif">Order Details</h4>
+                    <p style="font-size:0.85rem; color:var(--text-secondary);">Date: ${orderDate}</p>
+                    <p style="font-size:0.85rem; color:var(--text-secondary);">Payment: ${selectedPaymentMethod}</p>
+                    <p style="font-size:0.85rem; color:var(--text-secondary);">Delivery Address: ${address}</p>
+                    <div style="border-top:1px dashed var(--border-gold-subtle); margin-top:1rem; padding-top:1rem; font-family:var(--font-serif); font-size:1.2rem; display:flex; justify-content:space-between;">
+                        <span>Total Paid</span>
+                        <span style="color:var(--accent-gold);">${formatPHP(total)}</span>
+                    </div>
+                </div>
+
+                <button class="btn-gold" onclick="switchPage('account')">View Order in Private Suite</button>
+            `;
+
+            switchPage('order-confirmed');
+        }
+
+        function renderAccountPage() {
+            if (!state.currentUser) return;
+            document.getElementById('welcome-user-title').innerText = `Welcome, ${state.currentUser.name || 'Valued Client'}`;
+            document.getElementById('user-display-email').innerText = state.currentUser.email;
+
+            const container = document.getElementById('orders-history-list');
+            if (state.orders.length === 0) {
+                container.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:3rem 0;">You have placed no previous orders with JANNÉRA.</p>`;
+                return;
+            }
+
+            container.innerHTML = state.orders.map(o => `
+                <div style="background:var(--bg-card); border:1px solid var(--border-gold-subtle); padding:1.8rem; border-radius:var(--radius-sm);">
+                    <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border-gold-subtle); padding-bottom:1rem; margin-bottom:1rem;">
+                        <div>
+                            <span style="font-size:0.75rem; color:var(--accent-gold); text-transform:uppercase;">Order Ref</span>
+                            <h4 style="font-size:1.1rem;">${o.orderNumber}</h4>
+                        </div>
+                        <div style="text-align:right;">
+                            <span class="product-badge" style="position:static; display:inline-block;">${o.status}</span>
+                            <div style="font-size:0.75rem; color:var(--text-muted); margin-top:0.3rem;">${o.date}</div>
+                        </div>
+                    </div>
+                    <div style="display:flex; flex-direction:column; gap:0.8rem; margin-bottom:1rem;">
+                        ${o.items.map(i => `
+                            <div style="display:flex; justify-content:space-between; font-size:0.85rem;">
+                                <span>${i.name} (x${i.qty})</span>
+                                <span style="color:var(--accent-champagne);">${formatPHP(i.price * i.qty)}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div style="border-top:1px dashed var(--border-gold-subtle); padding-top:0.8rem; display:flex; justify-content:space-between; font-family:var(--font-serif); font-size:1.1rem;">
+                        <span>Total</span>
+                        <span style="color:var(--accent-gold);">${formatPHP(o.total)}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        /* ==========================================
+           8. AUTHENTICATION MODAL & LOGIC
+           ========================================== */
+        let authMode = 'login';
+
+        function openAuthModal() {
+            document.getElementById('auth-modal').classList.add('active');
+        }
+
+        function closeAuthModal() {
+            document.getElementById('auth-modal').classList.remove('active');
+        }
+
+        function switchAuthTab(mode) {
+            authMode = mode;
+            document.getElementById('tab-login-btn').classList.toggle('active', mode === 'login');
+            document.getElementById('tab-signup-btn').classList.toggle('active', mode === 'signup');
+            document.getElementById('group-name').style.display = mode === 'signup' ? 'block' : 'none';
+            document.getElementById('auth-submit-btn').innerText = mode === 'login' ? 'Login to Continue' : 'Create Luxury Account';
+        }
+
+        function handleAuthSubmit(e) {
+            e.preventDefault();
+            const email = document.getElementById('auth-email').value;
+            const name = document.getElementById('auth-name').value || email.split('@')[0];
+
+            state.currentUser = { email, name };
+            saveState();
+            closeAuthModal();
+            showToast(`Welcome to JANNÉRA, ${name}.`);
+
+            // Execute pending intercepted action if exists
+            if (state.pendingAction) {
+                const action = state.pendingAction;
+                state.pendingAction = null;
+                action();
+            }
+        }
+
+        function logout() {
+            state.currentUser = null;
+            saveState();
+            showToast("Successfully logged out.");
+            switchPage('home');
+        }
+
+        /* ==========================================
+           9. FILTERS & SEARCH HELPERS
+           ========================================== */
+        function setCategoryFilter(cat, el) {
+            state.currentFilterCategory = cat;
+            document.querySelectorAll('.filters-sidebar .filter-group:nth-child(1) .filter-item').forEach(i => i.classList.remove('active'));
+            el.classList.add('active');
+            renderShop();
+        }
+
+        function setCollectionFilter(col, el) {
+            state.currentFilterCollection = col;
+            document.querySelectorAll('.filters-sidebar .filter-group:nth-child(2) .filter-item').forEach(i => i.classList.remove('active'));
+            el.classList.add('active');
+            renderShop();
+        }
+
+        function filterByCollection(colName) {
+            state.currentFilterCollection = colName;
+            switchPage('shop');
+        }
+
+        function resetFilters() {
+            state.currentFilterCategory = 'all';
+            state.currentFilterCollection = 'all';
+            document.getElementById('search-input').value = '';
+            document.getElementById('price-min').value = '';
+            document.getElementById('price-max').value = '';
+            document.querySelectorAll('.filter-item').forEach(i => i.classList.remove('active'));
+            renderShop();
+        }
+
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            showToast("Thank you. Your message has been received.");
+            e.target.reset();
+        }
+
+        function toggleMobileNav() {
+            document.getElementById('mobile-nav').classList.toggle('open');
+        }
+
+        function showToast(msg) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = `<i class="fa-solid fa-gem"></i> <span>${msg}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => toast.classList.add('show'), 10);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 400);
+            }, 3000);
+        }
+
+        /* ==========================================
+           10. ANIMATED GOLD PARTICLES CANVAS
+           ========================================== */
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedY = - (Math.random() * 0.3 + 0.1);
+                this.speedX = (Math.random() - 0.5) * 0.2;
+                this.opacity = Math.random() * 0.5 + 0.1;
+                this.fade = Math.random() * 0.005 + 0.002;
+            }
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                this.opacity += this.fade;
+                if (this.opacity > 0.6 || this.opacity < 0.1) this.fade = -this.fade;
+                if (this.y < 0) this.y = canvas.height;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(212, 175, 55, ${this.opacity})`;
+                ctx.shadowBlur = 8;
+                ctx.shadowColor = 'rgba(212, 175, 55, 0.5)';
+                ctx.fill();
+            }
+        }
+
+        function initCanvasParticles() {
+            particles = [];
+            const count = Math.floor(window.innerWidth / 20);
+            for (let i = 0; i < count; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animateCanvas() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateCanvas);
+        }
+
+        /* ==========================================
+           11. INITIALIZATION ON LOAD
+           ========================================== */
+        window.addEventListener('DOMContentLoaded', () => {
+            initCanvasParticles();
+            animateCanvas();
+            renderHomeFeatured();
+            saveState();
+
+            // Header Scroll Effect
+            window.addEventListener('scroll', () => {
+                const header = document.getElementById('main-header');
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            // Remove Loading Screen
+            setTimeout(() => {
+                const loader = document.getElementById('loader');
+                loader.classList.add('fade-out');
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
